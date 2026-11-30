@@ -67,13 +67,19 @@ public class WebSecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
                         .requestMatchers("/api/auth/public/**").permitAll()
-                        .requestMatchers("/{shortUrl}").permitAll()
-                        .requestMatchers("/api/urls/**").permitAll()
+
+                        // Public redirect endpoint
+                        .requestMatchers(HttpMethod.GET, "/api/urls/*").permitAll()
+
+                        // Other URL endpoints require authentication
+                        .requestMatchers("/api/urls/**").authenticated()
+
                         .requestMatchers(
                                 "/swagger-ui.html",
                                 "/v3/api-docs/**",
                                 "/swagger-ui/**"
                         ).permitAll()
+
                         .anyRequest().authenticated()
                 );
 
