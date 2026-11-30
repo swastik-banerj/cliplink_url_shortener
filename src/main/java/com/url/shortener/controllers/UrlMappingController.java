@@ -49,7 +49,6 @@ public class UrlMappingController {
     }
 
     @GetMapping("/analytics/{shorturl}")
-    @PreAuthorize("hasRole('USER')")
     public ResponseEntity<?> getAnalytics(@PathVariable String shorturl){
         return ResponseEntity.ok(urlMappingService.getAnalytics(shorturl));
     }

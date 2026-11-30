@@ -68,7 +68,7 @@ public class WebSecurityConfig {
                         .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
                         .requestMatchers("/api/auth/public/**").permitAll()
                         .requestMatchers("/{shortUrl}").permitAll()
-                        .requestMatchers("/api/urls/**").authenticated()
+                        .requestMatchers("/api/urls/**").permitAll()
                         .requestMatchers(
                                 "/swagger-ui.html",
                                 "/v3/api-docs/**",
