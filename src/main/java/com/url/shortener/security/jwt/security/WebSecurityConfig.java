@@ -93,7 +93,7 @@ public class WebSecurityConfig {
         return http.build();
     }
 
-    @Value("${frontend.url}")
+    @Value("${FRONTEND_URL}")
     public String frontendUrl;
 
     @Bean
