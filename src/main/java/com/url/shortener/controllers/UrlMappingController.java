@@ -42,13 +42,13 @@ public class UrlMappingController {
     }
 
     @GetMapping("/{shorturl}")
-    @PreAuthorize("hasRole('USER')")
     public void redirect(@PathVariable String shorturl, HttpServletResponse response) throws IOException {
         String originalUrl = urlMappingService.getOriginalUrl(shorturl);
         response.sendRedirect(originalUrl);
     }
 
     @GetMapping("/analytics/{shorturl}")
+    @PreAuthorize("hasRole('USER')")
     public ResponseEntity<?> getAnalytics(@PathVariable String shorturl){
         return ResponseEntity.ok(urlMappingService.getAnalytics(shorturl));
     }
